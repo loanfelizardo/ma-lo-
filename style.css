@@ -1,0 +1,89 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #ffb6c1;
+    font-family: sans-serif;
+    overflow: hidden; /* Empêche le scroll si le bouton fuit au bord */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+#image-valentine {
+    width: 250px;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+#boite-boutons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative; /* Important pour le futur calcul du bouton Non */
+    min-height: 60px;
+    width: 100%;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+#bouton-oui {
+    background-color: #ffffff;
+    color: #333;
+    z-index: 10;
+}
+
+#bouton-non {
+    background-color: #ffffff;
+    color: #333;
+    position: relative; /* Reste sagement à côté du Oui au début */
+    z-index: 1000;
+    white-space: nowrap;
+    transition: all 0.3s ease-out; /* La glissade fluide */
+}
+
+.coeur {
+    position: absolute;
+    top: -10vh; /* Il part du haut de l'écran */
+    color: #ff0000;
+    font-size: 20px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 2000;
+    animation: chute libre linear forwards;
+}
+
+/* L'animation de la chute */
+@keyframes chute {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg); /* Il tombe jusqu'en bas */
+        opacity: 0;
+    }
+}
+
+.animation-coeur {
+    animation: pluie linear forwards;
+}
